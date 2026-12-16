@@ -6,43 +6,25 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-16
+
 ### Added
 
-- Initial Python library structure.
+- Initial installable Python package.
 - Dependency management using uv.
-- Optional MySQL dependencies.
-- Development and evaluation dependency groups.
-- Ruff configuration.
-- pytest configuration.
-- Initial package metadata tests.
-- Git branching and commit conventions.
-- Added a standardized SentimentLabel enumeration.
-- Added immutable sentiment result data models.
-- Added configurable and validated classification thresholds.
-- Added serialization support for sentiment results.
-- Added an abstract interface for sentiment analysis engines.
-- Added a consistent library-specific exception hierarchy.
-- Exposed core models and interfaces through the public package API.
-- Added unit tests for models, exceptions, and engine contracts.
-- Added a reusable and configurable text preprocessing module.
-- Added immutable preprocessing configuration.
-- Added HTML entity decoding and basic HTML tag removal.
-- Added NFC Unicode normalization.
-- Added URL and social media mention removal.
-- Added hashtag and whitespace normalization.
-- Preserved capitalization, emojis, punctuation, and negations.
-- Added input and post-processing validation.
-- Exposed preprocessing components through the public package API.
-- Added comprehensive preprocessing unit tests.
-- Added a standalone preprocessing usage example.
-- Added a concrete VADER sentiment analysis engine.
-- Added the public SentimentAnalyzer orchestration class.
-- Added single-text sentiment analysis.
-- Added eager batch sentiment analysis.
-- Added lazy iterator-based sentiment analysis.
-- Added custom engine injection.
-- Added configurable classification thresholds.
-- Added preprocessing integration.
-- Added sentiment engine error handling.
-- Added comprehensive engine and analyzer tests.
-- Added basic, batch, and custom engine usage examples.
+- Modular sentiment analysis architecture.
+- Immutable and validated sentiment result models.
+- Configurable sentiment classification thresholds.
+- Library-specific exception hierarchy.
+- Abstract sentiment engine interface.
+- Configurable sentiment-aware text preprocessing.
+- Concrete VADER sentiment engine.
+- Public SentimentAnalyzer class.
+- Single-text sentiment analysis.
+- Batch sentiment analysis.
+- Lazy iterator-based processing.
+- Custom sentiment engine support.
+- JSON-compatible result serialization.
+- Unit tests and coverage reporting.
+- Ruff linting and formatting.
+- Usage examples and contribution guidelines.

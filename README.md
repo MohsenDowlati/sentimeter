@@ -34,6 +34,22 @@ git clone https://github.com/MohsenDowlati/sentimeter.git
 cd sentimeter
 uv sync --all-extras --all-groups
 ```
+## Installation
+
+Install Sentimeter directly from GitHub using uv:
+
+```bash
+uv add "sentimeter @ git+https://github.com/MohsenDowlati/sentimeter.git@v0.1.0"
+```
+
+Alternatively, use pip:
+
+```bash
+pip install "sentimeter @ git+https://github.com/MohsenDowlati/sentimeter.git@v0.1.0"
+```
+
+MySQL and Docker are not required for the core library.
+
 ## Quick Start
 
 ```python
@@ -55,11 +71,13 @@ from sentimeter import SentimentAnalyzer
 
 analyzer = SentimentAnalyzer()
 
-results = analyzer.analyze_batch([
-    "Excellent product!",
-    "Terrible service.",
-    "The package arrived today.",
-])
+results = analyzer.analyze_batch(
+    [
+        "Excellent product!",
+        "Terrible service.",
+        "The package arrived today.",
+    ]
+)
 
 for result in results:
     print(result.label)
