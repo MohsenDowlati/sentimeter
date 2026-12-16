@@ -226,6 +226,35 @@ raise `InvalidTextError`.
 The preprocessor does not require MySQL or Docker.
 It is not intended to sanitize HTML for browser rendering.
 
+## Optional MySQL Infrastructure
+
+Sentimeter includes Docker-based MySQL infrastructure
+for dataset storage and SQL analytics.
+
+```bash
+cp .env.example .env
+
+docker compose up -d --wait
+
+uv sync --all-extras --all-groups
+
+uv run --extra mysql python scripts/check_database.py
+```
+
+Configure appropriate database passwords in `.env`
+before starting the container.
+
+Run database integration tests:
+
+```bash
+uv run --extra mysql pytest -m integration -v
+```
+
+The core library remains usable without MySQL or Docker.
+
+See [Database Infrastructure](docs/database.md)
+for detailed documentation.
+
 ## Testing
 
 ```bash
