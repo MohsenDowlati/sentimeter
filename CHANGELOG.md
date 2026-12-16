@@ -6,6 +6,23 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Docker Compose infrastructure for MySQL 8.4 LTS.
+- Environment-based database configuration.
+- Persistent MySQL storage using a named Docker volume.
+- Localhost-only database port binding.
+- Schema-aware database health checks.
+- Relational database schema for datasets, posts,
+  and sentiment results.
+- Primary keys, foreign keys, unique constraints,
+  check constraints, and analytical indexes.
+- Versioned sentiment result storage.
+- Full Unicode support using utf8mb4.
+- Standalone database verification script.
+- Database infrastructure integration tests.
+- Database setup and management documentation.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added
