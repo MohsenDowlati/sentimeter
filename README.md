@@ -34,6 +34,57 @@ git clone https://github.com/MohsenDowlati/sentimeter.git
 cd sentimeter
 uv sync --all-extras --all-groups
 ```
+## Text Preprocessing
+
+Sentimeter provides an independently reusable text preprocessing
+module designed to preserve sentiment-relevant information.
+
+```python
+from sentimeter import TextPreprocessor
+
+preprocessor = TextPreprocessor()
+
+text = "@MohsenDowlati I LOVE this!!! https://github.com/MohsenDowlati/sentimeter"
+
+cleaned = preprocessor.preprocess(text)
+
+print(cleaned)
+# I LOVE this!!!
+```
+
+### Custom Configuration
+
+```python
+from sentimeter import (
+    PreprocessingConfig,
+    TextPreprocessor,
+)
+
+config = PreprocessingConfig(
+    remove_urls=False,
+    remove_mentions=False,
+)
+
+preprocessor = TextPreprocessor(config)
+```
+
+### Preprocessing Behavior
+
+By default, the preprocessor:
+
+- Decodes HTML entities.
+- Normalizes Unicode using NFC.
+- Removes common HTML tags.
+- Removes URLs and user mentions.
+- Normalizes hashtags while preserving their content.
+- Normalizes whitespace.
+- Preserves capitalization, emojis, punctuation, and negations.
+
+Invalid input and text that becomes empty after preprocessing
+raise `InvalidTextError`.
+
+The preprocessor does not require MySQL or Docker.
+It is not intended to sanitize HTML for browser rendering.
 
 ## Testing
 
