@@ -35,3 +35,14 @@ This project follows Semantic Versioning.
 - Exposed preprocessing components through the public package API.
 - Added comprehensive preprocessing unit tests.
 - Added a standalone preprocessing usage example.
+- Added a concrete VADER sentiment analysis engine.
+- Added the public SentimentAnalyzer orchestration class.
+- Added single-text sentiment analysis.
+- Added eager batch sentiment analysis.
+- Added lazy iterator-based sentiment analysis.
+- Added custom engine injection.
+- Added configurable classification thresholds.
+- Added preprocessing integration.
+- Added sentiment engine error handling.
+- Added comprehensive engine and analyzer tests.
+- Added basic, batch, and custom engine usage examples.

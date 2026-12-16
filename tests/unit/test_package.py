@@ -42,10 +42,18 @@ def test_exceptions_are_public() -> None:
 
 
 def test_preprocessing_api_is_public() -> None:
-    """Verify that preprocessing classes are publicly accessible."""
 
     assert hasattr(sentimeter, "PreprocessingConfig")
     assert hasattr(sentimeter, "TextPreprocessor")
 
     assert "PreprocessingConfig" in sentimeter.__all__
     assert "TextPreprocessor" in sentimeter.__all__
+
+
+def test_analysis_api_is_public() -> None:
+
+    assert hasattr(sentimeter, "SentimentAnalyzer")
+    assert hasattr(sentimeter, "VaderEngine")
+
+    assert "SentimentAnalyzer" in sentimeter.__all__
+    assert "VaderEngine" in sentimeter.__all__
