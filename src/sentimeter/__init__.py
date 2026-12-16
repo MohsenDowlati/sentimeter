@@ -2,7 +2,9 @@
 
 from importlib.metadata import version
 
+from sentimeter.analyzer import SentimentAnalyzer
 from sentimeter.engines.base import SentimentEngine
+from sentimeter.engines.vader import VaderEngine
 from sentimeter.exceptions import (
     InvalidConfigurationError,
     InvalidTextError,
@@ -25,6 +27,7 @@ __all__ = [
     "InvalidConfigurationError",
     "InvalidTextError",
     "PreprocessingConfig",
+    "SentimentAnalyzer",
     "SentimentEngine",
     "SentimentEngineError",
     "SentimentLabel",
@@ -32,5 +35,6 @@ __all__ = [
     "SentimentThresholds",
     "SentimeterError",
     "TextPreprocessor",
+    "VaderEngine",
     "__version__",
 ]
