@@ -14,17 +14,23 @@ from sentimeter.models import (
     SentimentResult,
     SentimentThresholds,
 )
+from sentimeter.preprocessing import (
+    PreprocessingConfig,
+    TextPreprocessor,
+)
 
 __version__ = version("sentimeter")
 
 __all__ = [
     "InvalidConfigurationError",
     "InvalidTextError",
+    "PreprocessingConfig",
     "SentimentEngine",
     "SentimentEngineError",
     "SentimentLabel",
     "SentimentResult",
     "SentimentThresholds",
     "SentimeterError",
+    "TextPreprocessor",
     "__version__",
 ]
