@@ -1,0 +1,250 @@
+# Sentimeter
+
+Sentimeter is a lightweight, modular Python library for rule-based sentiment analysis of social media posts and other textual data.
+
+The project focuses on reusable software architecture, natural language processing, SQL-based analytics, automated testing, and reproducible development workflows.
+
+## Project Status
+
+Under active development. The public API is not yet considered stable.
+
+## Planned Features
+
+- Rule-based sentiment analysis using VADER.
+- Positive, negative, and neutral classification.
+- Configurable sentiment thresholds.
+- Single-text and batch processing.
+- Modular sentiment analysis engines.
+- Optional MySQL integration.
+- Multiple dataset ingestion.
+- SQL-based sentiment analytics.
+- Classification evaluation and performance reporting.
+
+## Development Setup
+
+Requirements:
+
+- Python 3.12 or later
+- uv
+- Git
+- Docker and Docker Compose for database integration
+
+```bash
+git clone https://github.com/MohsenDowlati/sentimeter.git
+cd sentimeter
+uv sync --all-extras --all-groups
+```
+## Installation
+
+Install Sentimeter directly from GitHub using uv:
+
+```bash
+uv add "sentimeter @ git+https://github.com/MohsenDowlati/sentimeter.git@v0.1.0"
+```
+
+Alternatively, use pip:
+
+```bash
+pip install "sentimeter @ git+https://github.com/MohsenDowlati/sentimeter.git@v0.1.0"
+```
+
+MySQL and Docker are not required for the core library.
+
+## Quick Start
+
+```python
+from sentimeter import SentimentAnalyzer
+
+analyzer = SentimentAnalyzer()
+
+result = analyzer.analyze("I absolutely love this product!")
+
+print(result.label)
+print(result.compound)
+print(result.to_dict())
+```
+
+## Batch Sentiment Analysis
+
+```python
+from sentimeter import SentimentAnalyzer
+
+analyzer = SentimentAnalyzer()
+
+results = analyzer.analyze_batch(
+    [
+        "Excellent product!",
+        "Terrible service.",
+        "The package arrived today.",
+    ]
+)
+
+for result in results:
+    print(result.label)
+```
+
+## Lazy Processing
+
+For larger collections of text, use the iterator-based API:
+
+```python
+for result in analyzer.iter_analyze(posts):
+    print(result.label)
+```
+
+Results are generated on demand rather than retained
+in a complete output list.
+
+## Custom Classification Thresholds
+
+```python
+from sentimeter import (
+    SentimentAnalyzer,
+    SentimentThresholds,
+)
+
+analyzer = SentimentAnalyzer(
+    thresholds=SentimentThresholds(
+        negative=-0.20,
+        positive=0.20,
+    )
+)
+```
+
+## Custom Preprocessing
+
+```python
+from sentimeter import (
+    SentimentAnalyzer,
+    PreprocessingConfig,
+)
+
+analyzer = SentimentAnalyzer(
+    preprocessing_config=PreprocessingConfig(
+        remove_urls=False,
+        remove_mentions=False,
+    )
+)
+```
+
+## Extensibility
+
+Sentimeter supports custom sentiment engines through the
+SentimentEngine abstract base class.
+
+See `examples/custom_engine.py` for a complete example.
+
+## Error Handling
+
+```python
+from sentimeter import (
+    SentimentAnalyzer,
+    InvalidTextError,
+    SentimentEngineError,
+)
+
+analyzer = SentimentAnalyzer()
+
+try:
+    result = analyzer.analyze("Example text")
+except InvalidTextError as exc:
+    print(f"Invalid input: {exc}")
+except SentimentEngineError as exc:
+    print(f"Engine failure: {exc}")
+```
+
+## Limitations
+
+- The default VADER engine is primarily intended for English.
+- Sentiment scores are not statistical confidence probabilities.
+- Sarcasm, mixed opinions, and domain-specific expressions
+  may be misclassified.
+- The default engine analyzes overall text sentiment rather
+  than sentiment toward a specific entity.
+- Batch processing raises an exception when an invalid
+  input is encountered.
+- Preprocessing uses lightweight text normalization rules.
+
+## Building the Package
+
+```bash
+uv build
+```
+
+The build produces wheel and source distribution artifacts
+inside the `dist/` directory.
+
+## Text Preprocessing
+
+Sentimeter provides an independently reusable text preprocessing
+module designed to preserve sentiment-relevant information.
+
+```python
+from sentimeter import TextPreprocessor
+
+preprocessor = TextPreprocessor()
+
+text = "@MohsenDowlati I LOVE this!!! https://github.com/MohsenDowlati/sentimeter"
+
+cleaned = preprocessor.preprocess(text)
+
+print(cleaned)
+# I LOVE this!!!
+```
+
+### Custom Configuration
+
+```python
+from sentimeter import (
+    PreprocessingConfig,
+    TextPreprocessor,
+)
+
+config = PreprocessingConfig(
+    remove_urls=False,
+    remove_mentions=False,
+)
+
+preprocessor = TextPreprocessor(config)
+```
+
+### Preprocessing Behavior
+
+By default, the preprocessor:
+
+- Decodes HTML entities.
+- Normalizes Unicode using NFC.
+- Removes common HTML tags.
+- Removes URLs and user mentions.
+- Normalizes hashtags while preserving their content.
+- Normalizes whitespace.
+- Preserves capitalization, emojis, punctuation, and negations.
+
+Invalid input and text that becomes empty after preprocessing
+raise `InvalidTextError`.
+
+The preprocessor does not require MySQL or Docker.
+It is not intended to sanitize HTML for browser rendering.
+
+## Testing
+
+```bash
+uv run pytest -v
+```
+
+## Code Quality
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+```
+
+## Versioning
+
+Sentimeter follows Semantic Versioning and Conventional Commits.
+
+## License
+
+MIT
+
+# This Shit is Being Cooked By MOHSEN 
