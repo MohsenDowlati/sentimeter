@@ -22,6 +22,21 @@ This project follows Semantic Versioning.
 - Standalone database verification script.
 - Database infrastructure integration tests.
 - Database setup and management documentation.
+- Added optional reusable MySQL repository.
+- Added immutable database connection configuration.
+- Added environment-based configuration loading.
+- Added typed post and analysis persistence records.
+- Added deterministic SHA-256 configuration fingerprints.
+- Added managed database connections and transactions.
+- Added parameterized SQL operations.
+- Added batch post and result insertion.
+- Added duplicate-safe data persistence.
+- Added keyset pagination.
+- Added retrieval of unprocessed posts.
+- Added database-specific exception handling.
+- Added optional dependency isolation.
+- Added repository unit and integration tests.
+- Added an end-to-end MySQL usage example.
 
 ## [0.1.0] - 2026-12-16
 

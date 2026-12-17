@@ -135,6 +135,37 @@ docker compose up -d --wait
 
 Warning: this permanently removes the project's database volume.
 
+## Repository Integration
+
+The optional MySQL integration is exposed through
+`sentimeter.integrations.mysql`.
+
+The repository provides:
+
+- Environment-based configuration.
+- Managed database connections.
+- Transaction commit and rollback.
+- Parameterized SQL statements.
+- Batch post insertion.
+- Keyset pagination.
+- Retrieval of unprocessed posts.
+- Versioned analysis persistence.
+- Duplicate-safe writes.
+
+Each repository operation uses its own database transaction.
+
+## Current Limitations
+
+- Connection pooling is not implemented.
+- The repository is synchronous.
+- Database schema migrations are not automated.
+- Automatic configuration hashing supports the built-in
+  VADER engine only.
+- Existing records are preserved during duplicate imports.
+- Analysis configuration hashes identify settings but do
+  not reconstruct their original values.
+- Integration tests require a dedicated development database.
+
 ## Security Considerations
 
 - Application connections use a non-root MySQL account.
