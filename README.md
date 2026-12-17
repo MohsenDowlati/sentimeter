@@ -336,7 +336,60 @@ identifiers do not create duplicate predictions.
 uv run --extra mysql python examples/mysql_usage.py
 ```
 
-See `docs/database.md` for additional database documentation.
+See [Database Documentation](docs/database.md) for additional database documentation.
+
+## Supported Datasets
+
+Sentimeter supports three public sentiment datasets:
+
+| Dataset | Expected source records |
+|---|---:|
+| Twitter Entity Sentiment Analysis | 75,682 |
+| Twitter US Airline Sentiment | 14,640 |
+| UCI Sentiment Labelled Sentences | 3,000 |
+| Total | 93,322 |
+
+See [Dataset Documentation](data/README.md) for download
+instructions and attribution.
+
+### Inspect Datasets
+
+```bash
+uv run python scripts/inspect_datasets.py --dataset all
+```
+
+### Import Datasets
+
+```bash
+docker compose up -d --wait
+
+uv run --extra mysql python scripts/ingest.py \
+    --dataset all \
+    --batch-size 1000
+```
+
+### Reuse Dataset Adapters
+
+```python
+from sentimeter.datasets import create_adapter
+
+adapter = create_adapter(
+    "uci-reviews",
+    "data/raw",
+)
+
+for post in adapter.iter_posts():
+    print(post.entity, post.ground_truth)
+```
+
+The dataset adapters can be used independently without
+connecting to MySQL.
+
+The ingestion service supports streaming batch processing,
+label normalization, validation statistics, source file
+fingerprints, and duplicate-safe persistence.
+
+See [Dataset Architecture](docs/datasets.md) for details.
 
 ## Testing
 

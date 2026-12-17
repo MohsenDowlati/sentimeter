@@ -27,3 +27,11 @@ class DatabaseConnectionError(DatabaseError):
 
 class MissingDependencyError(SentimeterError):
     """Raised when an optional dependency is unavailable."""
+
+
+class DatasetError(SentimeterError):
+    """Base exception for dataset-related errors."""
+
+
+class DatasetFormatError(DatasetError):
+    """Raised when a dataset has an unsupported file format."""

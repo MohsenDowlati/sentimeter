@@ -6,6 +6,27 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Modular public dataset adapter interface.
+- Twitter Entity Sentiment Analysis adapter.
+- Twitter US Airline Sentiment adapter.
+- UCI Sentiment Labelled Sentences adapter.
+- Support for Amazon, IMDb, and Yelp review domains.
+- Dataset registry and dynamic adapter creation.
+- Standardized sentiment label normalization.
+- Preservation of original labels and raw text.
+- Explicit handling of irrelevant records.
+- Streaming batch ingestion service.
+- Duplicate-safe dataset imports.
+- Dataset inspection command-line script.
+- Dataset ingestion command-line script.
+- JSON ingestion reports and throughput statistics.
+- SHA-256 source file fingerprints.
+- Dataset adapter unit tests.
+- End-to-end MySQL ingestion tests.
+- Dataset acquisition and architecture documentation.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

@@ -47,3 +47,9 @@ data/processed/*
 # Operating systems
 .DS_Store
 Thumbs.db
+
+# Generated ingestion reports
+reports/ingestion/*.json
+
+# Temporary environments
+.venv-smoke/
