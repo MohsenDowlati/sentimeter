@@ -6,6 +6,25 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
+### Added
+
+- Docker Compose infrastructure for MySQL 8.4 LTS.
+- Persistent database storage.
+- Relational database schema.
+- Optional MySQL repository.
+- Environment-based database configuration.
+- Typed persistence records.
+- Managed database transactions.
+- Batch post insertion and sentiment persistence.
+- Duplicate-safe database operations.
+- Keyset pagination.
+- Deterministic analysis configuration fingerprints.
+- Database-specific exception handling.
+- Database infrastructure and repository tests.
+- MySQL usage examples and documentation.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

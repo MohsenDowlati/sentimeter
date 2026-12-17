@@ -226,6 +226,118 @@ raise `InvalidTextError`.
 The preprocessor does not require MySQL or Docker.
 It is not intended to sanitize HTML for browser rendering.
 
+## Optional MySQL Infrastructure
+
+Sentimeter includes Docker-based MySQL infrastructure
+for dataset storage and SQL analytics.
+
+```bash
+cp .env.example .env
+
+docker compose up -d --wait
+
+uv sync --all-extras --all-groups
+
+uv run --extra mysql python scripts/check_database.py
+```
+
+Configure appropriate database passwords in `.env`
+before starting the container.
+
+Run database integration tests:
+
+```bash
+uv run --extra mysql pytest -m integration -v
+```
+
+The core library remains usable without MySQL or Docker.
+
+See [Database Infrastructure](docs/database.md)
+for detailed documentation.
+
+## Optional MySQL Integration
+
+Sentimeter provides an optional MySQL repository for storing
+datasets, social media posts, and versioned sentiment predictions.
+
+The core library does not require a database.
+
+### Installation
+
+```bash
+uv sync --all-extras --all-groups
+```
+
+### Start MySQL
+
+```bash
+cp .env.example .env
+docker compose up -d --wait
+```
+
+Configure appropriate database passwords before starting
+the container.
+
+### Repository Usage
+
+```python
+from sentimeter.integrations.mysql import (
+    MySQLConfig,
+    MySQLRepository,
+    PostRecord,
+)
+
+config = MySQLConfig.from_env(".env")
+repository = MySQLRepository(config)
+
+dataset_id = repository.get_or_create_dataset(
+    name="example",
+    source_url="https://example.com",
+)
+
+repository.insert_posts(
+    dataset_id,
+    [
+        PostRecord(
+            source_record_key="001",
+            raw_text="Amazing product!",
+        )
+    ],
+)
+
+posts = repository.fetch_posts(dataset_id)
+```
+
+### Configuration Fingerprints
+
+Sentimeter generates deterministic SHA-256 fingerprints
+for built-in VADER analysis configurations.
+
+Fingerprints include:
+
+- Engine name and dependency version.
+- Classification thresholds.
+- Text preprocessing configuration.
+- Fingerprint format version.
+
+Together with the Sentimeter library version, fingerprints
+identify distinct analysis configurations.
+
+### Duplicate Protection
+
+Repeated imports preserve existing posts.
+
+Repeated analyses with identical version and configuration
+identifiers do not create duplicate predictions.
+
+### End-to-End Example
+
+```bash
+uv run --extra mysql python examples/mysql_usage.py
+```
+
+See `docs/database.md` for additional database documentation.
+
 ## Testing
 
 ```bash
