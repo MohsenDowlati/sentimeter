@@ -6,37 +6,24 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Added
 
 - Docker Compose infrastructure for MySQL 8.4 LTS.
+- Persistent database storage.
+- Relational database schema.
+- Optional MySQL repository.
 - Environment-based database configuration.
-- Persistent MySQL storage using a named Docker volume.
-- Localhost-only database port binding.
-- Schema-aware database health checks.
-- Relational database schema for datasets, posts,
-  and sentiment results.
-- Primary keys, foreign keys, unique constraints,
-  check constraints, and analytical indexes.
-- Versioned sentiment result storage.
-- Full Unicode support using utf8mb4.
-- Standalone database verification script.
-- Database infrastructure integration tests.
-- Database setup and management documentation.
-- Added optional reusable MySQL repository.
-- Added immutable database connection configuration.
-- Added environment-based configuration loading.
-- Added typed post and analysis persistence records.
-- Added deterministic SHA-256 configuration fingerprints.
-- Added managed database connections and transactions.
-- Added parameterized SQL operations.
-- Added batch post and result insertion.
-- Added duplicate-safe data persistence.
-- Added keyset pagination.
-- Added retrieval of unprocessed posts.
-- Added database-specific exception handling.
-- Added optional dependency isolation.
-- Added repository unit and integration tests.
-- Added an end-to-end MySQL usage example.
+- Typed persistence records.
+- Managed database transactions.
+- Batch post insertion and sentiment persistence.
+- Duplicate-safe database operations.
+- Keyset pagination.
+- Deterministic analysis configuration fingerprints.
+- Database-specific exception handling.
+- Database infrastructure and repository tests.
+- MySQL usage examples and documentation.
 
 ## [0.1.0] - 2026-12-16
 
