@@ -15,3 +15,15 @@ class InvalidConfigurationError(SentimeterError):
 
 class SentimentEngineError(SentimeterError):
     """Raised when a sentiment engine fails to analyze text."""
+
+
+class DatabaseError(SentimeterError):
+    """Raised when a database operation fails."""
+
+
+class DatabaseConnectionError(DatabaseError):
+    """Raised when a database connection cannot be established."""
+
+
+class MissingDependencyError(SentimeterError):
+    """Raised when an optional dependency is unavailable."""

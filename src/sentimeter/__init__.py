@@ -6,11 +6,15 @@ from sentimeter.analyzer import SentimentAnalyzer
 from sentimeter.engines.base import SentimentEngine
 from sentimeter.engines.vader import VaderEngine
 from sentimeter.exceptions import (
+    DatabaseConnectionError,
+    DatabaseError,
     InvalidConfigurationError,
     InvalidTextError,
+    MissingDependencyError,
     SentimentEngineError,
     SentimeterError,
 )
+from sentimeter.fingerprint import build_config_hash
 from sentimeter.models import (
     SentimentLabel,
     SentimentResult,
@@ -24,8 +28,11 @@ from sentimeter.preprocessing import (
 __version__ = version("sentimeter")
 
 __all__ = [
+    "DatabaseConnectionError",
+    "DatabaseError",
     "InvalidConfigurationError",
     "InvalidTextError",
+    "MissingDependencyError",
     "PreprocessingConfig",
     "SentimentAnalyzer",
     "SentimentEngine",
@@ -37,4 +44,5 @@ __all__ = [
     "TextPreprocessor",
     "VaderEngine",
     "__version__",
+    "build_config_hash",
 ]
