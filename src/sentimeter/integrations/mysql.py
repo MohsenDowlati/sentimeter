@@ -254,7 +254,8 @@ _INSERT_POST_SQL = """
         ground_truth
     )
     VALUES (%s, %s, %s, %s, %s, %s)
-    ON DUPLICATE KEY UPDATE id = id
+    ON DUPLICATE KEY UPDATE
+    source_record_key = source_record_key
 """
 
 
@@ -275,7 +276,8 @@ _INSERT_RESULT_SQL = """
         %s, %s, %s, %s, %s,
         %s, %s, %s, %s, %s
     )
-    ON DUPLICATE KEY UPDATE id = id
+    ON DUPLICATE KEY UPDATE
+        post_id = sentiment_results.post_id
 """
 
 
@@ -616,12 +618,17 @@ class MySQLRepository:
             )
 
         with self.transaction() as cursor:
-            cursor.executemany(
-                _INSERT_RESULT_SQL,
-                parameters,
-            )
+            inserted = 0
 
-            return cursor.rowcount
+            for parameter in parameters:
+                cursor.execute(
+                    _INSERT_RESULT_SQL,
+                    parameter,
+                )
+
+                inserted += max(cursor.rowcount, 0)
+
+            return inserted
 
     def count_posts(
         self,

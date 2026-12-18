@@ -404,6 +404,35 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
+## Batch Analysis
+
+Sentimeter supports resumable batch processing of imported
+datasets using the existing MySQL repository and VADER engine.
+
+```bash
+docker compose up -d --wait
+
+uv run --extra mysql python scripts/analyze.py \
+    --dataset all \
+    --batch-size 1000
+```
+
+Predictions are stored with their engine identifier,
+Sentimeter version, and configuration hash.
+
+## SQL Analytics and Reports
+
+Generate analytical CSV reports:
+
+```bash
+uv run --extra mysql python scripts/export.py
+```
+
+Reports include sentiment distributions, dataset comparisons,
+entity rankings, analysis coverage, and ground-truth agreement.
+
+See [Analytics Documentation](docs/analytics.md).
+
 ## Versioning
 
 Sentimeter follows Semantic Versioning and Conventional Commits.

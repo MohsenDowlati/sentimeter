@@ -53,3 +53,7 @@ reports/ingestion/*.json
 
 # Temporary environments
 .venv-smoke/
+
+# Generated analysis and analytics reports
+reports/analysis/
+reports/analytics/
