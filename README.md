@@ -433,6 +433,50 @@ entity rankings, analysis coverage, and ground-truth agreement.
 
 See [Analytics Documentation](docs/analytics.md).
 
+## Evaluation and Benchmarking
+
+Sentimeter provides an optional evaluation package for
+measuring sentiment classification performance.
+
+### Install evaluation dependencies
+
+```bash
+uv sync --locked --all-extras --all-groups
+```
+
+### Evaluate imported datasets
+
+```bash
+uv run --extra mysql --group evaluation \
+    python scripts/evaluate.py --dataset all
+```
+
+### Optimize classification thresholds
+
+```bash
+uv run --extra mysql --group evaluation \
+    python scripts/experiment.py --dataset all
+```
+
+### Benchmark analysis performance
+
+```bash
+uv run --extra mysql --group evaluation \
+    python scripts/benchmark.py --dataset all \
+    --sample-size 1000 --repetitions 5
+```
+
+### Evaluation features
+
+- Accuracy, precision, recall and F1-score.
+- Balanced accuracy and confusion matrices.
+- Majority-class baseline comparison.
+- Stratified calibration and holdout evaluation.
+- VADER threshold optimization.
+- Prediction coverage measurement.
+- Processing throughput and latency benchmarking.
+- Version-scoped, reproducible evaluation reports.
+
 ## Versioning
 
 Sentimeter follows Semantic Versioning and Conventional Commits.

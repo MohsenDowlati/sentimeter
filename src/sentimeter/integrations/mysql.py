@@ -673,3 +673,104 @@ class MySQLRepository:
             )
 
             return int(cursor.fetchone()["total"])
+
+    def fetch_evaluation_rows(
+        self,
+        dataset_id: int,
+        *,
+        engine: str,
+        library_version: str,
+        config_hash: str,
+        limit: int = 1000,
+        after_id: int = 0,
+    ) -> list[dict]:
+
+        _validate_id(dataset_id, "dataset_id")
+        _validate_text(engine, "engine", 50)
+        _validate_text(library_version, "library_version", 32)
+        _validate_hash(config_hash)
+
+        self._validate_pagination(limit, after_id)
+
+        with self.transaction() as cursor:
+            cursor.execute(
+                """
+                SELECT
+                    p.id AS post_id,
+                    p.entity,
+                    p.ground_truth,
+                    sr.predicted_label,
+                    sr.compound_score
+                FROM posts AS p
+                INNER JOIN sentiment_results AS sr
+                    ON sr.post_id = p.id
+                WHERE p.dataset_id = %s
+                    AND sr.engine = %s
+                    AND sr.library_version = %s
+                    AND sr.config_hash = %s
+                    AND p.ground_truth IS NOT NULL
+                    AND p.id > %s
+                ORDER BY p.id
+                LIMIT %s
+                """,
+                (
+                    dataset_id,
+                    engine,
+                    library_version,
+                    config_hash,
+                    after_id,
+                    limit,
+                ),
+            )
+
+            return cursor.fetchall()
+
+    def get_evaluation_coverage(
+        self,
+        dataset_id: int,
+        *,
+        engine: str,
+        library_version: str,
+        config_hash: str,
+    ) -> dict[str, int]:
+
+        _validate_id(dataset_id, "dataset_id")
+        _validate_text(engine, "engine", 50)
+        _validate_text(library_version, "library_version", 32)
+        _validate_hash(config_hash)
+
+        with self.transaction() as cursor:
+            cursor.execute(
+                """
+                SELECT
+                    COUNT(p.id) AS total_posts,
+                    COUNT(p.ground_truth) AS eligible_posts,
+                    COUNT(
+                        CASE
+                            WHEN p.ground_truth IS NOT NULL
+                            THEN sr.id
+                        END
+                    ) AS evaluated_posts
+                FROM posts AS p
+                LEFT JOIN sentiment_results AS sr
+                    ON sr.post_id = p.id
+                    AND sr.engine = %s
+                    AND sr.library_version = %s
+                    AND sr.config_hash = %s
+                WHERE p.dataset_id = %s
+                """,
+                (
+                    engine,
+                    library_version,
+                    config_hash,
+                    dataset_id,
+                ),
+            )
+
+            row = cursor.fetchone()
+
+            return {
+                "total_posts": int(row["total_posts"]),
+                "eligible_posts": int(row["eligible_posts"]),
+                "evaluated_posts": int(row["evaluated_posts"]),
+            }

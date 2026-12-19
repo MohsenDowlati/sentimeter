@@ -57,3 +57,8 @@ reports/ingestion/*.json
 # Generated analysis and analytics reports
 reports/analysis/
 reports/analytics/
+
+# Generated evaluation reports
+reports/evaluation/
+reports/experiments/
+reports/benchmarks/
