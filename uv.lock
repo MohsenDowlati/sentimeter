@@ -633,13 +633,16 @@ wheels = [
 
 [[package]]
 name = "sentimeter"
-version = "0.2.0"
+version = "0.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "vadersentiment" },
 ]
 
 [package.optional-dependencies]
+evaluation = [
+    { name = "scikit-learn" },
+]
 mysql = [
     { name = "mysql-connector-python" },
     { name = "python-dotenv" },
@@ -659,9 +662,10 @@ evaluation = [
 requires-dist = [
     { name = "mysql-connector-python", marker = "extra == 'mysql'", specifier = ">=26.10.0" },
     { name = "python-dotenv", marker = "extra == 'mysql'", specifier = ">=1.2.4" },
+    { name = "scikit-learn", marker = "extra == 'evaluation'", specifier = ">=1.10.0" },
     { name = "vadersentiment", specifier = ">=3.3.2" },
 ]
-provides-extras = ["mysql"]
+provides-extras = ["mysql", "evaluation"]
 
 [package.metadata.requires-dev]
 dev = [

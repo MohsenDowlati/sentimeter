@@ -336,7 +336,60 @@ identifiers do not create duplicate predictions.
 uv run --extra mysql python examples/mysql_usage.py
 ```
 
-See `docs/database.md` for additional database documentation.
+See [Database Documentation](docs/database.md) for additional database documentation.
+
+## Supported Datasets
+
+Sentimeter supports three public sentiment datasets:
+
+| Dataset | Expected source records |
+|---|---:|
+| Twitter Entity Sentiment Analysis | 75,682 |
+| Twitter US Airline Sentiment | 14,640 |
+| UCI Sentiment Labelled Sentences | 3,000 |
+| Total | 93,322 |
+
+See [Dataset Documentation](data/README.md) for download
+instructions and attribution.
+
+### Inspect Datasets
+
+```bash
+uv run python scripts/inspect_datasets.py --dataset all
+```
+
+### Import Datasets
+
+```bash
+docker compose up -d --wait
+
+uv run --extra mysql python scripts/ingest.py \
+    --dataset all \
+    --batch-size 1000
+```
+
+### Reuse Dataset Adapters
+
+```python
+from sentimeter.datasets import create_adapter
+
+adapter = create_adapter(
+    "uci-reviews",
+    "data/raw",
+)
+
+for post in adapter.iter_posts():
+    print(post.entity, post.ground_truth)
+```
+
+The dataset adapters can be used independently without
+connecting to MySQL.
+
+The ingestion service supports streaming batch processing,
+label normalization, validation statistics, source file
+fingerprints, and duplicate-safe persistence.
+
+See [Dataset Architecture](docs/datasets.md) for details.
 
 ## Testing
 
@@ -350,6 +403,79 @@ uv run pytest -v
 uv run ruff check .
 uv run ruff format --check .
 ```
+
+## Batch Analysis
+
+Sentimeter supports resumable batch processing of imported
+datasets using the existing MySQL repository and VADER engine.
+
+```bash
+docker compose up -d --wait
+
+uv run --extra mysql python scripts/analyze.py \
+    --dataset all \
+    --batch-size 1000
+```
+
+Predictions are stored with their engine identifier,
+Sentimeter version, and configuration hash.
+
+## SQL Analytics and Reports
+
+Generate analytical CSV reports:
+
+```bash
+uv run --extra mysql python scripts/export.py
+```
+
+Reports include sentiment distributions, dataset comparisons,
+entity rankings, analysis coverage, and ground-truth agreement.
+
+See [Analytics Documentation](docs/analytics.md).
+
+## Evaluation and Benchmarking
+
+Sentimeter provides an optional evaluation package for
+measuring sentiment classification performance.
+
+### Install evaluation dependencies
+
+```bash
+uv sync --locked --all-extras --all-groups
+```
+
+### Evaluate imported datasets
+
+```bash
+uv run --extra mysql --group evaluation \
+    python scripts/evaluate.py --dataset all
+```
+
+### Optimize classification thresholds
+
+```bash
+uv run --extra mysql --group evaluation \
+    python scripts/experiment.py --dataset all
+```
+
+### Benchmark analysis performance
+
+```bash
+uv run --extra mysql --group evaluation \
+    python scripts/benchmark.py --dataset all \
+    --sample-size 1000 --repetitions 5
+```
+
+### Evaluation features
+
+- Accuracy, precision, recall and F1-score.
+- Balanced accuracy and confusion matrices.
+- Majority-class baseline comparison.
+- Stratified calibration and holdout evaluation.
+- VADER threshold optimization.
+- Prediction coverage measurement.
+- Processing throughput and latency benchmarking.
+- Version-scoped, reproducible evaluation reports.
 
 ## Versioning
 

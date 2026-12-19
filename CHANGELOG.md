@@ -6,6 +6,25 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Optional reusable sentiment evaluation package.
+- Evaluation record and coverage data models.
+- Accuracy, precision, recall and F1-score metrics.
+- Balanced accuracy and confusion matrices.
+- Majority-class baseline classifier.
+- Version-scoped MySQL evaluation queries.
+- Evaluation CLI with JSON and CSV reports.
+- Stratified calibration and holdout evaluation.
+- VADER threshold grid-search experiments.
+- NLP throughput and latency benchmarks.
+- Evaluation unit tests.
+- Optional evaluation package dependencies.
+
+### Fixed
+
+- Avoided auto-increment conflicts during duplicate-safe sentiment result insertion.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
