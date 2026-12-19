@@ -8,18 +8,18 @@ This project follows Semantic Versioning.
 
 ### Added
 
-- Reusable batch sentiment analysis processor.
-- Configurable batch sizes and keyset pagination.
-- Resumable prediction processing.
-- Versioned sentiment prediction persistence.
-- Invalid-text reporting and processing statistics.
-- Batch analysis command-line interface.
-- Configurable classification threshold arguments.
-- Six SQL analytical reports.
-- CTE and window-function-based entity rankings.
-- CSV export with analysis configuration manifests.
-- Batch processing unit and integration tests.
-- Regression tests for mixed duplicate prediction inserts.
+- Optional reusable sentiment evaluation package.
+- Evaluation record and coverage data models.
+- Accuracy, precision, recall and F1-score metrics.
+- Balanced accuracy and confusion matrices.
+- Majority-class baseline classifier.
+- Version-scoped MySQL evaluation queries.
+- Evaluation CLI with JSON and CSV reports.
+- Stratified calibration and holdout evaluation.
+- VADER threshold grid-search experiments.
+- NLP throughput and latency benchmarks.
+- Evaluation unit tests.
+- Optional evaluation package dependencies.
 
 ### Fixed
 
