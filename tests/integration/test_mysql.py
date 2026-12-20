@@ -12,8 +12,6 @@ from sentimeter import (
 )
 from sentimeter.integrations.mysql import (
     AnalysisRecord,
-    MySQLConfig,
-    MySQLRepository,
     PostRecord,
 )
 
@@ -26,10 +24,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.fixture(scope="module")
-def repository() -> MySQLRepository:
-    config = MySQLConfig.from_env(PROJECT_ROOT / ".env")
-
-    return MySQLRepository(config)
+def repository(mysql_repository):
+    return mysql_repository
 
 
 @pytest.fixture
