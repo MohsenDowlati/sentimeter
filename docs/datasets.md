@@ -1,72 +1,122 @@
-# Dataset Ingestion Architecture
+# Supported Datasets
 
-Sentimeter provides a modular dataset ingestion system for converting heterogeneous public datasets into standardized persistence records.
+Sentimeter supports multiple publicly available sentiment
+analysis datasets through independent dataset adapters.
 
-## Supported Adapters
+## Dataset Summary
 
-- TwitterEntityAdapter
-- TwitterAirlineAdapter
-- UCIReviewsAdapter
+| Dataset | Original records | Classification |
+|---------|-----------------:|----------------|
+| Twitter Entity Sentiment | 75,682 | Multiclass |
+| Twitter US Airline Sentiment | 14,640 | Multiclass |
+| UCI Sentiment Labelled Sentences | 3,000 | Binary |
+| Total | 93,322 | Mixed |
 
-Every adapter implements the DatasetAdapter interface and produces DatasetRow objects containing either a normalized PostRecord or a validation error.
+These counts describe the expected source datasets before
+validation, rejection, and deduplication.
 
-## Normalization
+Actual imported and evaluated record counts are available
+in the generated reports.
 
-The ingestion system standardizes positive, negative, and neutral sentiment labels while preserving original labels.
+## Twitter Entity Sentiment
 
-Irrelevant Twitter Entity records are retained without normalized ground-truth labels.
+Source:
 
-UCI review labels are mapped from binary values to positive and negative.
+https://www.kaggle.com/datasets/jp797498e/twitter-entity-sentiment-analysis
 
-Raw text is preserved without applying sentiment preprocessing.
+Expected files:
 
-## Streaming
+- twitter_training.csv
+- twitter_validation.csv
 
-Dataset adapters yield records incrementally using Python iterators.
+Original labels:
 
-The DatasetIngestor buffers records into configurable batches before inserting them through MySQLRepository.
+- Positive
+- Negative
+- Neutral
+- Irrelevant
 
-This avoids loading complete datasets into memory.
+Irrelevant records are not treated as neutral ground-truth
+examples. They are excluded from standard three-class
+evaluation.
 
-## Source Record Identity
+## Twitter US Airline Sentiment
 
-Twitter Entity uses the source split, tweet identifier, and logical CSV record number.
+Source:
 
-Twitter Airline uses the original tweet identifier.
+https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment
 
-UCI Reviews uses the source website and physical line number.
+Expected file:
 
-Source record identifiers are stable for repeated imports of unchanged source files.
+- Tweets.csv
 
-## Idempotency
+Original labels:
 
-The MySQL unique constraint on dataset_id and source_record_key prevents repeated imports from creating duplicate database records.
+- positive
+- negative
+- neutral
 
-Existing records are preserved rather than overwritten.
+## UCI Sentiment Labelled Sentences
 
-Repeated text content is not automatically deduplicated.
+Source:
 
-## Transaction Handling
+https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences
 
-Every batch is committed independently.
+Expected files:
 
-An interrupted import may leave completed batches in the database. Repeating the import resumes processing through duplicate-safe writes.
+- amazon_cells_labelled.txt
+- imdb_labelled.txt
+- yelp_labelled.txt
 
-Fatal file-reading errors terminate the current import.
+Original labels:
 
-## Data Quality
+- 0: Negative
+- 1: Positive
 
-Invalid records are counted and excluded from insertion.
+This dataset does not contain a neutral ground-truth
+class. Evaluation must account for its binary labels.
 
-Ingestion reports contain record counts, normalized label distributions, validation errors, duplicate counts, source file hashes, execution timestamps, package versions, and processing throughput.
+## Dataset Preparation
 
-Blank UCI formatting lines are not treated as review records.
+Download the original datasets from their respective
+providers.
 
-## Limitations
+Extract them into the expected directory structure:
 
-- Source files are assumed to remain unchanged between imports.
-- Exact text duplication across source records is preserved.
-- The pipeline is synchronous and intended for offline batch ingestion.
-- Ingestion statistics describe source rows and database insertions, not sentiment prediction accuracy.
-- File fingerprints are recorded but are not used to automatically reject changed dataset versions.
-- A successful ingestion does not imply that all imported text will remain valid after sentiment preprocessing.
+```text
+data/raw/
+├── twitter_entity/
+│   ├── twitter_training.csv
+│   └── twitter_validation.csv
+├── twitter_airline/
+│   └── Tweets.csv
+└── uci_reviews/
+    ├── amazon_cells_labelled.txt
+    ├── imdb_labelled.txt
+    └── yelp_labelled.txt
+```
+
+## Validation
+
+```bash
+uv run --extra mysql python scripts/inspect_datasets.py --dataset all
+```
+
+## Ingestion
+
+```bash
+uv run --extra mysql python scripts/ingest.py --dataset all
+```
+
+## Licensing and Attribution
+
+The Sentimeter software license applies to the project's
+original source code.
+
+Third-party datasets remain subject to their respective
+licenses, terms of use, and redistribution restrictions.
+
+Raw datasets are not redistributed with Sentimeter.
+
+Users are responsible for obtaining datasets from their
+original providers and complying with applicable terms.
