@@ -4,11 +4,19 @@ Sentimeter is a lightweight, modular Python library for rule-based sentiment ana
 
 The project focuses on reusable software architecture, natural language processing, SQL-based analytics, automated testing, and reproducible development workflows.
 
-## Project Status
+[![CI](https://github.com/MohsenDowlati/sentimeter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MohsenDowlati/sentimeter/actions/workflows/ci.yml)
 
-Under active development. The public API is not yet considered stable.
+[![Security](https://github.com/MohsenDowlati/sentimeter/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/MohsenDowlati/sentimeter/actions/workflows/security.yml)
 
-## Planned Features
+![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)
+
+![Coverage Gate](https://img.shields.io/badge/coverage%20gate-90%25-blue)
+
+![MySQL](https://img.shields.io/badge/MySQL-8.4-blue)
+
+[![Release](https://img.shields.io/github/v/release/MohsenDowlati/sentimeter)](https://github.com/MohsenDowlati/sentimeter/releases)
+
+## Features
 
 - Rule-based sentiment analysis using VADER.
 - Positive, negative, and neutral classification.

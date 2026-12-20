@@ -8,6 +8,35 @@ This project follows Semantic Versioning.
 
 ### Added
 
+- GitHub Actions continuous integration workflow.
+- Python compatibility matrix testing.
+- Automated Ruff and Mypy quality checks.
+- Isolated Docker-based MySQL test infrastructure.
+- Centralized integration test fixtures.
+- Public API smoke tests.
+- Combined test coverage enforcement.
+- Automated Bandit source code security scanning.
+- Automated dependency vulnerability auditing.
+- Dependabot dependency update configuration.
+- Automated package build and metadata validation.
+- Clean-environment wheel installation tests.
+- Release tag consistency validation.
+- SHA-256 release artifact checksums.
+- Cross-platform local quality runner.
+- Contribution and security policies.
+- GitHub issue and pull request templates.
+- Continuous integration documentation.
+
+### Changed
+
+- Integration tests now use a dedicated disposable
+  MySQL test database.
+- Integration tests require explicit activation.
+
+## [0.3.0] - 2026-12-20
+
+### Added
+
 - Optional reusable sentiment evaluation package.
 - Evaluation record and coverage data models.
 - Accuracy, precision, recall and F1-score metrics.
