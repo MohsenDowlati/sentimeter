@@ -1,0 +1,73 @@
+name: Bug report
+
+description: Report a reproducible Sentimeter bug.
+
+title: "[BUG]: "
+
+labels:
+  - bug
+
+body:
+  - type: textarea
+    id: description
+
+    attributes:
+      label: Description
+      description: Explain the unexpected behavior.
+
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+
+    attributes:
+      label: Steps to reproduce
+
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+
+    attributes:
+      label: Expected behavior
+
+    validations:
+      required: true
+
+  - type: input
+    id: version
+
+    attributes:
+      label: Sentimeter version
+      placeholder: "0.3.0"
+
+    validations:
+      required: true
+
+  - type: input
+    id: python
+
+    attributes:
+      label: Python version
+
+  - type: dropdown
+    id: platform
+
+    attributes:
+      label: Operating system
+
+      options:
+        - Linux
+        - Windows
+        - macOS
+        - Other
+
+  - type: textarea
+    id: logs
+
+    attributes:
+      label: Relevant logs
+      description: Remove credentials and private data.
+      render: shell

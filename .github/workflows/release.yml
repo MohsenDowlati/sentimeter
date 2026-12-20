@@ -1,0 +1,179 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release-validation:
+    name: Validate release
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install Python
+        run: uv python install 3.13
+
+      - name: Install dependencies
+        run: uv sync --locked --python 3.13 --all-extras --all-groups
+
+      - name: Validate version tag
+        run: |
+          uv run --no-sync python - <<'PY'
+          import os
+          import tomllib
+          from pathlib import Path
+
+          from sentimeter import __version__
+
+          config = tomllib.loads(
+              Path("pyproject.toml").read_text(
+                  encoding="utf-8"
+              )
+          )
+
+          package_version = config["project"]["version"]
+          expected_tag = f"v{package_version}"
+          actual_tag = os.environ["GITHUB_REF_NAME"]
+
+          assert actual_tag == expected_tag, (
+              f"Tag {actual_tag} does not match "
+              f"package version {package_version}"
+          )
+
+          assert __version__ == package_version, (
+              "Public version does not match package metadata"
+          )
+
+          print(f"Release version validated: {package_version}")
+          PY
+
+      - name: Verify release belongs to main
+        run: git merge-base --is-ancestor HEAD origin/main
+
+      - name: Check code quality
+        run: |
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+          uv run --no-sync mypy src/sentimeter
+
+      - name: Prepare test environment
+        run: cp .env.test.example .env.test
+
+      - name: Start isolated MySQL
+        run: >
+          docker compose
+          -p sentimeter-test
+          -f compose.test.yaml
+          up -d --wait
+
+      - name: Run complete test suite
+        run: >
+          uv run --no-sync pytest
+          --run-integration
+          --cov=sentimeter
+          --cov-fail-under=90
+
+      - name: Build release distributions
+        run: uv build
+
+      - name: Validate distributions
+        run: uv run --no-sync twine check --strict dist/*
+
+      - name: Generate checksums
+        run: |
+          cd dist
+          sha256sum *.whl *.tar.gz > SHA256SUMS.txt
+
+      - name: Upload validated release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentimeter-${{ github.ref_name }}
+          path: dist/
+          retention-days: 90
+
+      - name: Stop test infrastructure
+        if: always()
+        run: >
+          docker compose
+          -p sentimeter-test
+          -f compose.test.yaml
+          down -v --remove-orphans
+      - name: Scan source code
+        run: >
+          uv run --no-sync bandit
+          -r src/sentimeter scripts
+          -c pyproject.toml
+          -ll -ii
+
+      - name: Export locked dependencies
+        run: >
+          uv export
+          --locked
+          --all-extras
+          --all-groups
+          --no-emit-project
+          --no-hashes
+          --format requirements-txt
+          --output-file audit-requirements.txt
+
+      - name: Audit dependencies
+        run: >
+          uv run --no-sync pip-audit
+          --requirement audit-requirements.txt
+          --no-deps
+          --disable-pip
+          --strict
+  publish-github:
+    name: Publish GitHub Release
+
+    runs-on: ubuntu-latest
+
+    needs:
+      - release-validation
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download validated artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: sentimeter-${{ github.ref_name }}
+          path: dist
+
+      - name: Verify artifact checksums
+        run: |
+          cd dist
+          sha256sum --check SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+
+        run: |
+          gh release create "$RELEASE_TAG" \
+            dist/*.whl \
+            dist/*.tar.gz \
+            dist/SHA256SUMS.txt \
+            --verify-tag \
+            --title "Sentimeter $RELEASE_TAG" \
+            --generate-notes
