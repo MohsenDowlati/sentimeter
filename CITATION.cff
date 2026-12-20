@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+
+message: "If you use Sentimeter in your research, please cite this software."
+
+title: "Sentimeter: A Modular Sentiment Analysis Library"
+
+type: software
+
+authors:
+  - family-names: "Dowlati"
+    given-names: "Mohsen"
+
+version: "0.3.0"
+
+license: MIT
+
+repository-code: "https://github.com/MohsenDowlati/sentimeter"
+
+keywords:
+  - sentiment analysis
+  - natural language processing
+  - VADER
+  - MySQL
+  - Python
+  - data analytics
+
+abstract: >
+  Sentimeter is a modular Python sentiment analysis library
+  providing text preprocessing, sentiment classification,
+  optional MySQL persistence, multi-dataset ingestion,
+  analytical reporting, evaluation, and benchmarking.
