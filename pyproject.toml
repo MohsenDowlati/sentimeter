@@ -31,9 +31,13 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "bandit>=1.9.4",
+    "mypy>=2.5.0",
+    "pip-audit>=2.10.1",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.7",
+    "twine>=7.0.0",
 ]
 evaluation = [
     "scikit-learn>=1.10.0",
@@ -60,20 +64,85 @@ indent-style = "space"
 line-ending = "lf"
 
 [tool.pytest.ini_options]
+
 minversion = "8.0"
-testpaths = ["tests"]
-addopts = "-ra --strict-markers --strict-config"
+
+testpaths = [
+    "tests",
+]
+
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+]
+
 markers = [
-    "integration: tests requiring external infrastructure",
+    "integration: tests requiring a running MySQL database",
+    "slow: computationally expensive tests",
+    "smoke: public API smoke tests",
+]
+
+filterwarnings = [
+    "default",
 ]
 
 [tool.coverage.run]
-source = ["sentimeter"]
 branch = true
+source = ["sentimeter"]
+
+omit = [
+    "*/__pycache__/*",
+]
 
 [tool.coverage.report]
+fail_under = 90
+precision = 2
 show_missing = true
 skip_covered = false
 
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"
+
+
 [tool.coverage.paths]
 source = ["src/sentimeter"]
+
+[tool.mypy]
+files = ["src/sentimeter"]
+
+warn_return_any = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+
+check_untyped_defs = true
+disallow_incomplete_defs = true
+no_implicit_optional = true
+
+show_error_codes = true
+pretty = true
+
+[[tool.mypy.overrides]]
+module = [
+    "vaderSentiment.*",
+    "sklearn.*",
+    "mysql.connector.*",
+]
+ignore_missing_imports = true
+
+[tool.bandit]
+exclude_dirs = [
+    ".venv",
+    "tests",
+    "build",
+    "dist",
+]
