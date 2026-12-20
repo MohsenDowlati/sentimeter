@@ -4,34 +4,38 @@ All notable changes to Sentimeter will be documented here.
 
 This project follows Semantic Versioning.
 
-## [Unreleased]
+
+## [1.0.0] - 2026-12-20
 
 ### Added
 
-- GitHub Actions continuous integration workflow.
-- Python compatibility matrix testing.
-- Automated Ruff and Mypy quality checks.
-- Isolated Docker-based MySQL test infrastructure.
-- Centralized integration test fixtures.
-- Public API smoke tests.
+- Comprehensive architecture and public API documentation.
+- Installation and configuration guides.
+- Standalone library usage examples.
+- Dataset attribution and licensing documentation.
+- Reproducible evaluation and benchmark documentation.
+- GitHub Actions continuous integration.
+- Automated source and dependency security scanning.
+- Isolated MySQL integration testing infrastructure.
 - Combined test coverage enforcement.
-- Automated Bandit source code security scanning.
-- Automated dependency vulnerability auditing.
-- Dependabot dependency update configuration.
-- Automated package build and metadata validation.
-- Clean-environment wheel installation tests.
-- Release tag consistency validation.
-- SHA-256 release artifact checksums.
-- Cross-platform local quality runner.
-- Contribution and security policies.
-- GitHub issue and pull request templates.
-- Continuous integration documentation.
+- Automated package validation and installation testing.
+- GitHub Release publication automation.
+- Release artifact integrity checksums.
+- Software citation metadata.
 
 ### Changed
 
-- Integration tests now use a dedicated disposable
-  MySQL test database.
-- Integration tests require explicit activation.
+- Established the stable public API contract.
+- Finalized package metadata and distribution configuration.
+- Improved developer onboarding and project documentation.
+- Standardized release engineering procedures.
+
+### Security
+
+- Automated dependency vulnerability auditing.
+- Automated Python source code security scanning.
+- Isolated test database configuration.
+- Least-privilege release workflow permissions.
 
 ## [0.3.0] - 2026-12-20
 
