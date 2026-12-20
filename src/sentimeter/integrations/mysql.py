@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from importlib import import_module
 from importlib.metadata import version
 from pathlib import Path
+from types import ModuleType
 
 from sentimeter.exceptions import (
     DatabaseConnectionError,
@@ -20,7 +21,7 @@ from sentimeter.models import SentimentLabel, SentimentResult
 _HASH_PATTERN = re.compile(r"[0-9a-f]{64}")
 
 
-def _require_dependency(name: str):
+def _require_dependency(name: str) -> ModuleType:
     try:
         return import_module(name)
     except ImportError as exc:
@@ -354,13 +355,10 @@ class MySQLRepository:
                     connection.close()
 
     def ping(self) -> bool:
-
         with self.transaction() as cursor:
             cursor.execute("SELECT 1 AS healthy")
-
             row = cursor.fetchone()
-
-            return row["healthy"] == 1
+            return bool(row and row["healthy"] == 1)
 
     def get_or_create_dataset(
         self,
@@ -445,7 +443,8 @@ class MySQLRepository:
                 parameters,
             )
 
-            return cursor.rowcount
+            count = cursor.rowcount
+            return int(count) if count is not None and count >= 0 else len(parameters)
 
     @staticmethod
     def _parse_post(row: dict) -> StoredPost:
@@ -722,8 +721,8 @@ class MySQLRepository:
                     limit,
                 ),
             )
-
-            return cursor.fetchall()
+            rows = cursor.fetchall()
+            return list(rows) if rows else []
 
     def get_evaluation_coverage(
         self,

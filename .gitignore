@@ -29,6 +29,7 @@ htmlcov/
 .env
 .env.*
 !.env.example
+!.env.test.example
 
 # Raw and processed datasets
 data/raw/*
@@ -62,3 +63,17 @@ reports/analytics/
 reports/evaluation/
 reports/experiments/
 reports/benchmarks/
+
+# Local test configuration
+.env.test
+
+# Test and coverage artifacts
+unit-results.xml
+integration-results.xml
+
+# Security reports
+security-audit.json
+audit-requirements.txt
+
+# Package validation environments
+.wheel-test/
