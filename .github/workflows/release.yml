@@ -100,7 +100,7 @@ jobs:
           sha256sum *.whl *.tar.gz > SHA256SUMS.txt
 
       - name: Upload validated release artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sentimeter-${{ github.ref_name }}
           path: dist/
