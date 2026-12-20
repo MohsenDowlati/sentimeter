@@ -122,9 +122,7 @@ from sentimeter import SentimentAnalyzer
 
 analyzer = SentimentAnalyzer()
 
-result = analyzer.analyze(
-    "This product is absolutely amazing!"
-)
+result = analyzer.analyze("This product is absolutely amazing!")
 
 print(result.label.value)
 print(result)
@@ -145,10 +143,7 @@ texts = [
     "The package arrived on Monday.",
 ]
 
-results = [
-    analyzer.analyze(text)
-    for text in texts
-]
+results = [analyzer.analyze(text) for text in texts]
 
 for text, result in zip(texts, results):
     print(text, result.label.value)
